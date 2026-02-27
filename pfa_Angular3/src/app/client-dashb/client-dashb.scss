@@ -1,0 +1,231 @@
+/* ============================= */
+/* GLOBAL */
+/* ============================= */
+
+:host {
+  display: block;
+  background: #f3f6fb;
+  min-height: 100vh;
+  padding: 30px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ============================= */
+/* GRID DES PIECES (IMPORTANT) */
+/* ============================= */
+
+.pieces-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 🔥 2 cards dans la même ligne */
+  gap: 10px;
+   align-items: start;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .pieces-container {
+    grid-template-columns: 1fr; /* 1 card par ligne */
+  }
+}
+
+/* ============================= */
+/* CARD PIECE */
+/* ============================= */
+
+.piece-card {
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.piece-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.piece-header {
+  background: linear-gradient(180deg, #9BB6D0 0%, #6B86A6 60%, #5F7896 100%);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+}
+.piece-header h3 i {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255,255,255,.18);
+}
+
+.piece-header h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Menu button */
+
+.menu-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.menu-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================= */
+/* MENU DROPDOWN */
+/* ============================= */
+
+.menu-dropdown {
+  position: absolute;
+  background: white;
+  color: black;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  margin-top: 10px;
+  right: 0;
+  overflow: hidden;
+}
+
+.menu-dropdown button {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+}
+
+.menu-dropdown button:hover {
+  background: #f1f5f9;
+}
+
+/* ============================= */
+/* LISTE EQUIPEMENTS */
+/* ============================= */
+
+.equipements-list {
+  list-style: none;
+  padding: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.equipements-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fbff;
+  border-radius: 18px;
+  padding: 15px 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: 0.2s;
+}
+
+.equipements-list li:hover {
+  background: #eef6ff;
+}
+
+/* Nom équipement */
+
+.equipements-list span {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ============================= */
+/* ACTIONS */
+/* ============================= */
+
+.equip-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Delete button */
+
+.delete-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #f1f5f9;
+}
+
+/* ============================= */
+/* SWITCH */
+/* ============================= */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 55px;
+  height: 32px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background-color: #dbeafe;
+  border-radius: 999px;
+  transition: 0.3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 24px;
+  width: 24px;
+  left: 4px;
+  top: 4px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.switch input:checked + .slider {
+  background-color: #3b82f6;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(22px);
+}
