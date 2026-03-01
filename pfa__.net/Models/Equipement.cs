@@ -30,7 +30,8 @@ namespace pfa__.net.Models
         public int type_id { get; set; }
 
         public EquipementType EquipementType { get; set; }
-
+    public ICollection<Regle> Regles { get; set; } = new List<Regle>();
+        public ICollection<ConditionHistorique> ConditionHistoriques { get; set; } = new List<ConditionHistorique>();
 
     }
 }

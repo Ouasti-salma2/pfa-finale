@@ -7,45 +7,37 @@ var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
-// Ajouter le DbContext pour EF Core
+// DbContext
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySql(connectionString,
-        ServerVersion.AutoDetect(connectionString)));
-builder.Services.AddDbContext<AppDbContext>(options =>
-{
-    options.EnableDetailedErrors();
-    options.EnableSensitiveDataLogging();
-});
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString))
+           .EnableDetailedErrors()
+           .EnableSensitiveDataLogging());
 
-// ✅ Ajouter les repositories
+// ✅ Repositories
 builder.Services.AddScoped<IPieceRepository, PieceRepository>();
 builder.Services.AddScoped<IEquipementRepository, EquipementRepository>();
+builder.Services.AddScoped<IConditionRepository, ConditionRepository>();  // ← AJOUTÉ
+builder.Services.AddScoped<IRegleRepository, RegleRepository>();           // ← AJOUTÉ
 
-// Ajouter les controllers
+// Controllers
 builder.Services.AddControllers();
 
-// ✅ Ajouter CORS
+// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular", policy =>
     {
-        policy.WithOrigins("http://localhost:4200") // ton Angular
+        policy.WithOrigins("http://localhost:4200")
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
 });
 
 var app = builder.Build();
-// ✅ Activer CORS
+
 app.UseCors("AllowAngular");
-
 app.UseExceptionHandler("/error");
-// ✅ Middleware JWT
 app.UseMiddleware<JwtMiddleware>();
-
-
-
-// Map controllers
 app.MapControllers();
 
 app.Run();

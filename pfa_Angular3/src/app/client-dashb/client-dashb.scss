@@ -11,23 +11,21 @@
 }
 
 /* ============================= */
-/* GRID DES PIECES (IMPORTANT) */
+/* GRID DES PIECES */
 /* ============================= */
 
 .pieces-container {
   max-width: 1200px;
   margin: 0 auto;
-
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 🔥 2 cards dans la même ligne */
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-   align-items: start;
+  align-items: start;
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .pieces-container {
-    grid-template-columns: 1fr; /* 1 card par ligne */
+    grid-template-columns: 1fr;
   }
 }
 
@@ -59,6 +57,7 @@
   justify-content: space-between;
   color: white;
 }
+
 .piece-header h3 i {
   width: 28px;
   height: 28px;
@@ -66,7 +65,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: rgba(255,255,255,.18);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .piece-header h3 {
@@ -77,8 +76,6 @@
   align-items: center;
   gap: 12px;
 }
-
-/* Menu button */
 
 .menu-btn {
   width: 45px;
@@ -99,15 +96,20 @@
 /* MENU DROPDOWN */
 /* ============================= */
 
+.piece-actions {
+  position: relative;
+}
+
 .menu-dropdown {
   position: absolute;
   background: white;
   color: black;
   border-radius: 12px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
   margin-top: 10px;
   right: 0;
   overflow: hidden;
+  z-index: 10;
 }
 
 .menu-dropdown button {
@@ -144,15 +146,13 @@
   background: #f8fbff;
   border-radius: 18px;
   padding: 15px 18px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
   transition: 0.2s;
 }
 
 .equipements-list li:hover {
   background: #eef6ff;
 }
-
-/* Nom équipement */
 
 .equipements-list span {
   font-size: 17px;
@@ -169,19 +169,28 @@
   gap: 15px;
 }
 
-/* Delete button */
-
-.delete-btn {
+/* Delete + Config — même style */
+.delete-btn,
+.config-btn {
   width: 40px;
   height: 40px;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
   background: white;
   cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
 }
 
 .delete-btn:hover {
-  background: #f1f5f9;
+  background: #fee2e2;
+}
+
+.config-btn:hover {
+  background: #eff6ff;
 }
 
 /* ============================= */
@@ -219,7 +228,7 @@
   background: white;
   border-radius: 50%;
   transition: 0.3s;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .switch input:checked + .slider {

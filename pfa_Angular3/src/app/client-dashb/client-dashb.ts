@@ -78,6 +78,32 @@ export class ClientDashb {
     this.router.navigate(['/equipement', pieceId]);
   }
 
+  goToCondition(equip: any) {
+    const nom = equip.nom?.toLowerCase() || '';
+    const desc = equip.description?.toLowerCase() || '';
+
+    let type = 'lampe';
+
+    if (nom.includes('chauf') || desc.includes('chauf')) {
+      type = 'chauffage';
+    } else if (nom.includes('clim') || desc.includes('clim')) {
+      type = 'clime';
+    } else if (nom.includes('tv') || nom.includes('telev') || desc.includes('telev')) {
+      type = 'television';
+    } else if (nom.includes('lamp') || desc.includes('lamp')) {
+      type = 'lampe';
+    }
+
+    this.router.navigate(['/condition'], {
+      queryParams: {
+        id: equip.id,
+        nom: equip.nom,
+        type: type
+      }
+    });
+  }
+
+
   deletePiece(id: number) {
     if (confirm("Voulez-vous vraiment supprimer cette pièce ?")) {
       this.pieceService.deletePiece(id).subscribe(() => {
