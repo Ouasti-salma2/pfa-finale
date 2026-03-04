@@ -21,7 +21,7 @@ namespace pfa__.net.Controllers
         public async Task<IActionResult> GetAll()
         {
             var regles = await _regleRepository.GetAllWithEquipementAsync();
-            return Ok(RegleMapper.ToViewModelList(regles));
+            return Ok(RegleMapper.ToDtoList(regles));
         }
 
         // GET: api/regles/equipement/3
@@ -29,7 +29,7 @@ namespace pfa__.net.Controllers
         public async Task<IActionResult> GetByEquipement(int idEquipement)
         {
             var regles = await _regleRepository.GetByEquipementIdAsync(idEquipement);
-            return Ok(RegleMapper.ToViewModelList(regles));
+            return Ok(RegleMapper.ToDtoList(regles));
         }
 
         // GET: api/regles/5
@@ -38,19 +38,19 @@ namespace pfa__.net.Controllers
         {
             var regle = await _regleRepository.GetByIdAsync(id);
             if (regle == null) return NotFound();
-            return Ok(RegleMapper.ToViewModel(regle));
+            return Ok(RegleMapper.ToDto(regle));
         }
 
         // POST: api/regles
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] RegleCreateViewModel vm)
+        public async Task<IActionResult> Create([FromBody] RegleCreateDto dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
-            var model = RegleMapper.ToModel(vm);
+            var model = RegleMapper.ToModel(dto);
             var created = await _regleRepository.CreateAsync(model);
             var withEquipement = await _regleRepository.GetByIdAsync(created.IdRegle);
             return CreatedAtAction(nameof(GetById), new { id = created.IdRegle },
-                RegleMapper.ToViewModel(withEquipement!));
+                RegleMapper.ToDto(withEquipement!));
         }
 
         // DELETE: api/regles/5

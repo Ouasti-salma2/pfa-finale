@@ -21,7 +21,7 @@ namespace pfa__.net.Controllers
         public async Task<IActionResult> GetAll()
         {
             var conditions = await _conditionRepository.GetAllAsync();
-            return Ok(ConditionMapper.ToViewModelList(conditions));
+            return Ok(ConditionMapper.ToDtoList(conditions));
         }
 
         // GET: api/conditions/equipement/3
@@ -29,7 +29,7 @@ namespace pfa__.net.Controllers
         public async Task<IActionResult> GetByEquipement(int idEquipement)
         {
             var conditions = await _conditionRepository.GetByEquipementIdAsync(idEquipement);
-            return Ok(ConditionMapper.ToViewModelList(conditions));
+            return Ok(ConditionMapper.ToDtoList(conditions));
         }
 
         // GET: api/conditions/5
@@ -38,19 +38,19 @@ namespace pfa__.net.Controllers
         {
             var condition = await _conditionRepository.GetByIdAsync(id);
             if (condition == null) return NotFound();
-            return Ok(ConditionMapper.ToViewModel(condition));
+            return Ok(ConditionMapper.ToDto(condition));
         }
 
         // POST: api/conditions
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] ConditionCreateViewModel vm)
+        public async Task<IActionResult> Create([FromBody] ConditionCreateDto dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
-            var model = ConditionMapper.ToModel(vm);
+            var model = ConditionMapper.ToModel(dto);
             var created = await _conditionRepository.CreateAsync(model);
             var withEquipement = await _conditionRepository.GetByIdAsync(created.Id);
             return CreatedAtAction(nameof(GetById), new { id = created.Id },
-                ConditionMapper.ToViewModel(withEquipement!));
+                ConditionMapper.ToDto(withEquipement!));
         }
 
         // DELETE: api/conditions/5

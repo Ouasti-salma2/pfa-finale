@@ -5,9 +5,9 @@ namespace pfa__.net.Mapper
 {
     public static class RegleMapper
     {
-        public static RegleViewModel ToViewModel(Regle regle)
+        public static RegleDto ToDto(Regle regle)
         {
-            return new RegleViewModel
+            return new RegleDto
             {
                 IdRegle        = regle.IdRegle,
                 DateRegle      = regle.DateRegle,
@@ -20,21 +20,21 @@ namespace pfa__.net.Mapper
             };
         }
 
-        public static Regle ToModel(RegleCreateViewModel vm)
+        public static Regle ToModel(RegleCreateDto dto)
         {
             return new Regle
             {
-                DateRegle    = vm.ChaqueJour ? null : vm.DateRegle, // ✅ null si chaqueJour
-                HeureDebut   = vm.HeureDebut,
-                HeureFin     = vm.HeureFin,
-                IdEquipement = vm.IdEquipement,
-                ChaqueJour   = vm.ChaqueJour
+                DateRegle    = dto.ChaqueJour ? null : dto.DateRegle, // ✅ null si ChaqueJour
+                HeureDebut   = dto.HeureDebut,
+                HeureFin     = dto.HeureFin,
+                IdEquipement = dto.IdEquipement,
+                ChaqueJour   = dto.ChaqueJour
             };
         }
 
-        public static List<RegleViewModel> ToViewModelList(IEnumerable<Regle> regles)
+        public static List<RegleDto> ToDtoList(IEnumerable<Regle> regles)
         {
-            return regles.Select(ToViewModel).ToList();
+            return regles.Select(ToDto).ToList();
         }
     }
 }

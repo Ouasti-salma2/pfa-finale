@@ -5,32 +5,32 @@ namespace pfa__.net.Mapper
 {
     public static class ConditionMapper
     {
-        public static ConditionViewModel ToViewModel(ConditionHistorique condition)
+        public static ConditionDto ToDto(ConditionHistorique condition)
         {
-            return new ConditionViewModel
+            return new ConditionDto
             {
                 Id             = condition.Id,
                 IdEquipement   = condition.IdEquipement,
                 NomEquipement  = condition.Equipement?.Nom ?? string.Empty,
                 TypeEquipement = condition.Equipement?.Etat ?? string.Empty,
                 Valeur         = condition.Valeur,
-                DateHeure      = condition.DateHeure.ToString("yyyy-MM-ddTHH:mm:ss")
+                DateHeure      = condition.DateHeure.ToString("yyyy-MM-ddTHH:mm:ss") // ✅ DateTime → string
             };
         }
 
-        public static ConditionHistorique ToModel(ConditionCreateViewModel vm)
+        public static ConditionHistorique ToModel(ConditionCreateDto dto)
         {
             return new ConditionHistorique
             {
-                IdEquipement = vm.IdEquipement,
-                Valeur       = vm.Valeur,
-                DateHeure    = DateTime.TryParse(vm.DateHeure, out var dt) ? dt : DateTime.Now
+                IdEquipement = dto.IdEquipement,
+                Valeur       = dto.Valeur,
+                DateHeure    = DateTime.Now
             };
         }
 
-        public static List<ConditionViewModel> ToViewModelList(IEnumerable<ConditionHistorique> conditions)
+        public static List<ConditionDto> ToDtoList(IEnumerable<ConditionHistorique> conditions)
         {
-            return conditions.Select(ToViewModel).ToList();
+            return conditions.Select(ToDto).ToList();
         }
     }
 }
